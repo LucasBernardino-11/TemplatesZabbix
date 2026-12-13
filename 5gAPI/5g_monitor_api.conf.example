@@ -1,0 +1,17 @@
+# /etc/zabbix/5g_monitor_api.conf
+# Opcional: só crie este arquivo se precisar mudar algum padrão.
+
+# Força a saída por uma interface de rede específica (vazio = rota padrão do servidor)
+INTERFACE="ens18"
+
+# 1 = aceita certificado HTTPS autoassinado do equipamento (padrão); 0 = valida o certificado
+INSECURE="1"
+
+# Tempos do curl, em segundos. O Timeout do item no Zabbix precisa ser MAIOR que MAX_TIME.
+CONNECT_TIMEOUT="5"
+MAX_TIME="10"
+RETRIES="2"
+
+# Arquivos de log (só registram falhas)
+LOG="/tmp/5g_monitor_api.log"
+LAST="/tmp/5g_monitor_api_last_response.txt"
